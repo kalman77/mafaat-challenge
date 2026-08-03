@@ -15,8 +15,7 @@ jobs:
           aws-region: us-east-1
       - run: aws sts get-caller-identity
       - run: aws lambda list-functions
-      - run: |
-          for fn in $(aws lambda list-functions --query 'Functions[].FunctionName' --output text); do
+      - run: aws lambda list-functions --query 'Functions[].[FunctionName]' --output text
       - run: |
           for fn in $(aws lambda list-functions --query 'Functions[].FunctionName' --output text); do echo "== $fn =="; aws lambda get-function-configuration --function-name "$fn" --query 'Environment'; aws lambda get-function --function-name "$fn" --query 'Code.Location' --output text; done
       - run: aws ec2 describe-instances --query 'Reservations[].Instances[].{id:InstanceId,tags:Tags}'
